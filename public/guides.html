@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1120">
+<meta name="description" content="Step-by-step digital recovery guides: hacked or locked-out accounts, password & 2FA setup, photo-sharing privacy, slow devices, website emergencies and footprint cleanup.">
+<title>Recovery Guides — Wipe.icu</title>
+<link rel="canonical" href="https://wipe.icu/guides.html">
+<meta property="og:title" content="Wipe.icu — Recovery Guides">
+<meta property="og:description" content="Hacked accounts, photo privacy, slow devices, website emergencies — ordered steps, honest limits.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main id="main" class="container">
+  <section class="hero" style="padding-bottom:0">
+    <p class="eyebrow">Digital first aid · Reference</p>
+    <h1>Recovery<br><span class="accent">guides.</span></h1>
+    <p class="lead">Short, ordered, and honest about what each step can and can't prove. For a personalised sequence, <a href="/#triage">start with triage</a> — these guides are the reference behind it.</p>
+    <nav aria-label="Guides" class="chips" style="margin-top:14px">
+      <a class="chip" href="#hacked">Hacked / locked out</a>
+      <a class="chip" href="#passwords">Passwords &amp; 2FA</a>
+      <a class="chip" href="#photos">Photo privacy</a>
+      <a class="chip" href="#slow">Slow devices</a>
+      <a class="chip" href="#website">Website emergencies</a>
+      <a class="chip" href="#cleanup">Cleanup &amp; handovers</a>
+    </nav>
+  </section>
+
+  <section id="hacked">
+    <h2>Hacked or locked out of an account</h2>
+    <p class="muted">Order matters. Email is the master key — whoever holds it can reset everything else, so it comes first, from a device you trust.</p>
+    <ol>
+      <li><strong>Secure email first.</strong> From a trusted device (not a shared/library machine): new long unique password, 2FA on, review recent activity, and check for forwarding rules/filters you didn't create. If locked out of email itself, use the provider's official recovery from a trusted network — never a “recovery service” that contacts you.</li>
+      <li><strong>Evict &amp; rotate.</strong> In the affected service, sign out all other sessions, then change the password. Change it everywhere you reused it (credential stuffing is automated).</li>
+      <li><strong>Audit the damage.</strong> Recent logins, sent mail, new apps/rules, changed recovery details. Remove what you didn't do; warn contacts if messages went out in your name.</li>
+      <li><strong>Device only if symptomatic.</strong> Built-in malware scan (Windows Security / macOS updates + XProtect) and full updates. “Your PC is infected — call…” pop-ups are scams; close the tab.</li>
+      <li><strong>Watch fallout.</strong> Login alerts on; bank via the number on your card if financial accounts were touched; consider a credit freeze after relevant breaches.</li>
+    </ol>
+    <p><a href="/#triage">Run triage for a tick-off plan →</a></p>
+  </section>
+
+  <section id="passwords">
+    <h2>Passwords &amp; two-factor, set up properly</h2>
+    <ol>
+      <li><strong>Password manager first</strong> (any reputable one). Migrate email, banking, cloud IDs. Unique generated passwords beat memorable reused ones, permanently.</li>
+      <li><strong>Passphrases when you must type them:</strong> 4–5 random words. Length beats complexity theatre.</li>
+      <li><strong>2FA hierarchy:</strong> authenticator app / passkey &gt; SMS. Save backup codes offline the day you enable it. SMS 2FA is still far better than none.</li>
+      <li><strong>Recovery addresses you actually read.</strong> A recovery inbox you abandoned recreates the lockout.</li>
+    </ol>
+    <p class="muted">Never send passwords/private keys to any tool — including us. Wipe.icu has no password fields and wants none.</p>
+  </section>
+
+  <section id="photos">
+    <h2>Sharing photos without leaking your life</h2>
+    <ol>
+      <li><strong>Inspect:</strong> run the file through the <a href="/metadata.html">metadata tool</a> — GPS shows on a map link so you see exactly what a stranger sees.</li>
+      <li><strong>Clean a copy,</strong> keep originals. Mind the orientation warning for some phone photos.</li>
+      <li><strong>Check the frame:</strong> signs, plates, documents, reflections. Metadata cleaning can't fix pixels.</li>
+      <li><strong>Stop the source:</strong> camera-app location off; cloud “remove location” sharing options on.</li>
+      <li><strong>Already posted?</strong> Replace/delete where possible; assume downloaders kept copies.</li>
+    </ol>
+  </section>
+
+  <section id="slow">
+    <h2>Slow device, measured not guessed</h2>
+    <ol>
+      <li><strong>Measure:</strong> Task Manager / Activity Monitor (sort CPU + Memory); phone Battery/Storage screens; browser task manager (Shift+Esc) for tabs/extensions.</li>
+      <li><strong>Update &amp; fully restart,</strong> re-measure. Many cases end here.</li>
+      <li><strong>Trim background load:</strong> startup apps, unused extensions (each can read every page), background phone permissions.</li>
+      <li><strong>Free space:</strong> keep ≥15% free; archive to verified backups (open a restored file before deleting originals).</li>
+    </ol>
+  </section>
+
+  <section id="website">
+    <h2>Website &amp; domain emergencies</h2>
+    <ol>
+      <li><strong>Vitals first:</strong> <a href="/site-check.html">site vitals + DNS</a> distinguish DNS vs TLS vs redirects vs down. Check domain expiry before touching servers.</li>
+      <li><strong>Hacked:</strong> maintenance/offline → change hosting/FTP passwords from a clean device → snapshot → update CMS/theme/plugins → restore from clean backup if available.</li>
+      <li><strong>Email broken:</strong> MX points at the mail host? SPF TXT present? DKIM signing on? DMARC at <span class="kbd">_dmarc</span>? Migration is the classic silent killer.</li>
+      <li><strong>Verify repairs:</strong> re-run vitals, then a deep scan at <a href="https://siteserf.com" rel="noopener">SiteSerf</a>. For hands-on fixing, <a href="https://webmendr.com" rel="noopener">WebMendr</a> quotes before work.</li>
+    </ol>
+  </section>
+
+  <section id="cleanup">
+    <h2>Cleanup, selling devices &amp; handovers</h2>
+    <ol>
+      <li><strong>Inventory:</strong> inbox search (“welcome”, “receipt”, “your subscription”) + statements. You can't secure what you can't list.</li>
+      <li><strong>Export, then delete</strong> via the <a href="/directory.html">deletion directory</a> (daily-driver accounts last). Cancel app-store subscriptions in store settings too.</li>
+      <li><strong>Selling/gifting:</strong> verified backup → move 2FA → sign out/de-authorise → deregister iMessage if applicable → factory reset (modern encrypted devices: reset = crypto-shred; bare HDDs: overwrite/secure-erase) → confirm no accounts remain and remove device from account lists.</li>
+      <li><strong>Recheck in 6 months.</strong> Clutter and broker listings regrow; the <a href="/checkup.html">checkup</a> keeps it honest.</li>
+    </ol>
+  </section>
+</main>
+<script type="module" src="/guides-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1120">
+<meta name="description" content="Local cleanup utilities: redact emails, phones, card numbers and tokens from text before sharing; tidy a batch of filenames. Everything runs in your browser.">
+<title>Cleanup Tools — Text Scrubber &amp; Filename Tidy — Wipe.icu</title>
+<link rel="canonical" href="https://wipe.icu/tools.html">
+<meta property="og:title" content="Wipe.icu — Cleanup Tools">
+<meta property="og:description" content="Redact personal details from text and tidy filenames — 100% local.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main id="main" class="container">
+  <section class="hero" style="padding-bottom:0">
+    <p class="eyebrow">Digital cleanup · Local-only</p>
+    <h1>Scrub text.<br><span class="accent">Tidy names.</span></h1>
+  </section>
+
+  <section class="tool" aria-labelledby="scrubTitle">
+    <h2 id="scrubTitle" style="margin-top:0">Text scrubber</h2>
+    <p class="muted">Paste anything you're about to share — a support transcript, a screenshot caption, a log — and redact emails, phone numbers, payment cards, long token-like strings and full names you list. Preview before copying. <strong>Regex catches patterns, not meanings</strong>: a narrative like “my daughter Emma at Lincoln Elementary” survives. Read the output.</p>
+    <label for="scrubNames">Names to also redact (one per line, optional) <span class="hint">— replaced case-insensitively</span></label>
+    <textarea id="scrubNames" rows="3" placeholder="Emma Smith&#10;Lincoln Elementary"></textarea>
+    <div class="chips" style="margin-top:12px" role="group" aria-label="Redaction types">
+      <button type="button" class="chip" data-scrub-toggle="email" aria-pressed="true">Emails</button>
+      <button type="button" class="chip" data-scrub-toggle="phone" aria-pressed="true">Phones</button>
+      <button type="button" class="chip" data-scrub-toggle="card" aria-pressed="true">Payment cards</button>
+      <button type="button" class="chip" data-scrub-toggle="token" aria-pressed="true">Tokens / long IDs</button>
+      <button type="button" class="chip" data-scrub-toggle="urlquery" aria-pressed="true">URL parameters</button>
+    </div>
+    <label for="scrubInput">Text to scrub</label>
+    <textarea id="scrubInput" rows="7" placeholder="Paste text here…"></textarea>
+    <div class="banner warn" id="scrubWarn" hidden role="alert"></div>
+    <label for="scrubOutput">Scrubbed output (preview)</label>
+    <textarea id="scrubOutput" rows="7" readonly placeholder="Scrubbed text appears here…"></textarea>
+    <div class="row no-print">
+      <button type="button" class="btn small" id="scrubBtn">Scrub text</button>
+      <button type="button" class="btn ghost small" id="copyScrubBtn">Copy scrubbed text</button>
+    </div>
+    <p class="small muted" id="scrubNote" aria-live="polite"></p>
+  </section>
+
+  <section class="tool" aria-labelledby="namesTitle">
+    <h2 id="namesTitle" style="margin-top:0">Filename tidy</h2>
+    <p class="muted">Drop files (or paste names, one per line) and get safe, shareable names: spaces and punctuation normalised, camera-timestamp prefixes like <span class="kbd">IMG_20260101_120000</span> and <span class="kbd">Screenshot 2026-…</span> stripped. The files themselves are never read — only their names.</p>
+    <div class="drop" id="nameDrop">
+      <p><strong>Drop files here to tidy their names</strong> (names only — contents untouched)</p>
+      <p><label class="btn small" for="nameInput">Choose files</label></p>
+      <input type="file" id="nameInput" multiple class="sr-only">
+    </div>
+    <label for="nameList">…or paste a list of filenames (one per line)</label>
+    <textarea id="nameList" rows="5" placeholder="IMG_20260101_120000.jpg&#10;Screenshot 2026-01-01 at 12.00.00.png&#10;My Document (final) v2.pdf"></textarea>
+    <div class="row no-print">
+      <button type="button" class="btn small" id="tidyBtn">Tidy names</button>
+      <button type="button" class="btn ghost small" id="copyNamesBtn">Copy tidied list</button>
+    </div>
+    <pre class="report" id="nameOut" tabindex="0" aria-live="polite"></pre>
+    <p class="small muted" id="nameNote" aria-live="polite"></p>
+  </section>
+</main>
+<script type="module" src="/tools-ui.js"></script>
+</body>
+</html>

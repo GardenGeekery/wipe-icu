@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1120">
+<meta name="description" content="Wipe.icu — the intensive care unit for your digital life. Triage a digital problem, clean photo metadata locally, delete old accounts, opt out of data brokers, and check your website's vital signs. Your digital life needs a checkup.">
+<title>Wipe.icu — Your digital life needs a checkup</title>
+<link rel="canonical" href="https://wipe.icu/">
+<meta property="og:title" content="Wipe.icu — Your digital life needs a checkup">
+<meta property="og:description" content="Digital first aid: triage, metadata cleaning, account deletion, broker opt-outs and website vitals. Local-first, no accounts.">
+<meta property="og:url" content="https://wipe.icu/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wipe.icu/og.svg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://wipe.icu/#website","name":"Wipe.icu","url":"https://wipe.icu/","description":"The intensive care unit for your digital life: triage, privacy cleanup tools, account deletion and broker opt-outs. Local-first."},{"@type":"WebApplication","name":"Wipe.icu","url":"https://wipe.icu/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+</head>
+<body>
+<main id="main">
+  <section class="hero container">
+    <p class="eyebrow">✚ Digital intensive care</p>
+    <h1>Your digital life<br>needs a <span class="accent">checkup.</span></h1>
+    <svg class="pulse-line" viewBox="0 0 640 44" aria-hidden="true"><path d="M0 22 H180 L200 22 212 6 228 36 240 22 H360 L378 22 388 10 402 32 412 22 H640"/></svg>
+    <p class="lead"><strong>WIPE</strong> = Web, Information, Privacy &amp; Erasure. <strong>ICU</strong> = Intensive Care Unit. Arrive with a digital problem — a hacked account, a photo leaking your location, a website down, a hundred forgotten logins — get a diagnosis and a repair plan, then use tools that run <strong>in your browser</strong>. No accounts. No uploads of your files. Nothing to buy.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#triage">Start triage ↓</a>
+      <a class="btn ghost" href="/checkup.html">Take the 5-minute checkup</a>
+    </div>
+    <div class="vitals" aria-label="What Wipe.icu checks">
+      <div class="vital"><div class="vlabel">Privacy &amp; security</div><div class="vvalue">Footprint cleanup</div><p>Broker opt-outs, account deletion, browser exposure — measured, not guessed.</p></div>
+      <div class="vital"><div class="vlabel">Digital cleanup</div><div class="vvalue">Metadata, locally</div><p>See the GPS/device data hiding in your photos, strip it, verify the copy. Files never leave this tab.</p></div>
+      <div class="vital"><div class="vlabel">Digital first aid</div><div class="vvalue">Triage → repair plan</div><p>Answer two or three questions, get an ordered fix list you can tick off. Progress saves on your device.</p></div>
+    </div>
+  </section>
+
+  <section class="container" id="triage">
+    <p class="eyebrow">Emergency department</p>
+    <h2>What's wrong? Triage first.</h2>
+    <p class="lead">Pick the closest symptom. You'll answer a couple of questions, then get a diagnosis and an ordered repair plan with links to the right tool. Tick steps off as you go — progress stays on this device only.</p>
+    <div id="symptomGrid" class="vitals" role="list"></div>
+    <div id="wizard" hidden>
+      <div class="tool" aria-live="polite">
+        <h3 id="wzTitle"></h3>
+        <p id="wzProgress" class="muted small"></p>
+        <div class="progress" aria-hidden="true"><div id="wzBar"></div></div>
+        <div id="wzBody"></div>
+        <div class="row" style="margin-top:18px">
+          <button type="button" class="btn ghost small" id="wzBack">← Back</button>
+          <button type="button" class="btn small" id="wzNext">Continue</button>
+          <button type="button" class="btn ghost small" id="wzRestart">Start over</button>
+        </div>
+      </div>
+      <div id="planBox" hidden>
+        <div class="banner ok" id="planDiagnosis" role="status"></div>
+        <h3>Your repair plan</h3>
+        <div class="progress" aria-hidden="true"><div id="planBar" style="height:100%;background:var(--teal);width:0"></div></div>
+        <p class="muted small" id="planCount"></p>
+        <ul class="checklist" id="planSteps"></ul>
+        <div class="row no-print">
+          <button type="button" class="btn ghost small" id="copyPlanBtn">Copy plan as text</button>
+          <button type="button" class="btn ghost small" id="printPlanBtn">Print plan</button>
+          <a class="btn small" href="/checkup.html">Then take the full checkup →</a>
+        </div>
+        <p id="copyNote" class="small muted" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <h2>Three departments, one admission desk</h2>
+    <div class="grid">
+      <article class="card dept">
+        <span class="tag privacy">Privacy &amp; Security</span>
+        <h3><a class="stretched" href="/directory.html">Shrink your footprint</a></h3>
+        <p>Data-broker opt-out directory with a local letter generator, browser exposure check, and hacked-account recovery guidance.</p>
+      </article>
+      <article class="card dept">
+        <span class="tag cleanup">Digital Cleanup</span>
+        <h3><a class="stretched" href="/metadata.html">Clean files before sharing</a></h3>
+        <p>Inspect and strip photo metadata (JPEG/PNG/WebP) entirely on your device, tidy filenames, and scrub personal details from text.</p>
+      </article>
+      <article class="card dept">
+        <span class="tag firstaid">Digital First Aid</span>
+        <h3><a class="stretched" href="/site-check.html">Website &amp; domain vitals</a></h3>
+        <p>60-second vital signs for any website or domain — HTTPS, security headers, DNS and mail records. Deep scans live at SiteSerf; repairs at WebMendr.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="container">
+    <h2>How Wipe.icu handles your data (the honest version)</h2>
+    <div class="grid">
+      <article class="card"><h3>Files &amp; text stay here</h3><p>Photo cleaning, checkups, letter generation and text scrubbing run in this browser tab. Open your network tab in devtools — you'll see no upload. Progress saves in your browser's local storage only.</p></article>
+      <article class="card"><h3>One server call, clearly labelled</h3><p>Site vitals and DNS lookups ask our server to fetch a public page / query public DNS. That's it. We never ask for passwords, and there are no accounts to protect.</p></article>
+      <article class="card"><h3>Need to share findings privately?</h3><p><a href="https://wipe.gripe" rel="noopener">WipeGripe</a> seals text in client-side encryption and wipes it after reading — handy for sending a cleanup note to someone who needs to act on it.</p></article>
+    </div>
+  </section>
+</main>
+<script type="module" src="/home.js"></script>
+</body>
+</html>

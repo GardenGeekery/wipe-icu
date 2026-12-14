@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1120">
+<meta name="description" content="See the real signals your browser exposes: tracking protection, Do Not Track / Global Privacy Control, cookies, storage, timezone and device hints — measured live, explained honestly.">
+<title>Browser Privacy Check — Wipe.icu</title>
+<link rel="canonical" href="https://wipe.icu/browser-check.html">
+<meta property="og:title" content="Wipe.icu — Browser Privacy Check">
+<meta property="og:description" content="Live signals from your browser, explained without theater.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main id="main" class="container">
+  <section class="hero" style="padding-bottom:0">
+    <p class="eyebrow">Privacy &amp; security · Live signals</p>
+    <h1>What your browser<br><span class="accent">tells websites.</span></h1>
+    <p class="lead">No score theatre — these are the actual signals this page can read right now, each with what it means and how to tighten it. Read <em>before</em> you run it if you prefer: signals are collected only when you press the button, and nothing is sent anywhere.</p>
+    <div class="row no-print" style="margin-top:16px">
+      <button type="button" class="btn" id="runBtn">Run the check</button>
+      <button type="button" class="btn ghost" id="copyBtn" hidden>Copy results as text</button>
+    </div>
+    <p class="small muted" id="copyNote" aria-live="polite"></p>
+  </section>
+  <section id="results" aria-live="polite"></section>
+  <section>
+    <h2>Acting on what you see</h2>
+    <div class="grid">
+      <article class="card"><h3>Tracking protection</h3><p>Firefox (Enhanced Tracking Protection), Brave Shields, Safari's Intelligent Tracking Prevention and uBlock Origin-class blockers meaningfully cut third-party fingerprinting. Chrome's controls are improving; most people pair it with uBlock Origin.</p></article>
+      <article class="card"><h3>Global Privacy Control</h3><p>GPC is a browser-level “do not sell my data” signal with legal force in California/Colorado etc. If a site ignores it, that's the site's legal problem — with one caveat: honoring it can also degrade fraud checks.</p></article>
+      <article class="card"><h3>The honest limit</h3><p>Any browser leaks <em>some</em> fingerprint (screen size, fonts, GPU). The goal is reducing uniqueness and third-party reach, not achieving invisibility — and a spotless-but-useless browser helps no one.</p></article>
+    </div>
+  </section>
+</main>
+<script type="module" src="/browsercheck-ui.js"></script>
+</body>
+</html>

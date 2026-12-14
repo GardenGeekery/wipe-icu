@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1120">
+<meta name="description" content="Inspect and remove hidden photo metadata (EXIF, GPS, XMP, IPTC) from JPEG, PNG and WebP — entirely in your browser. Nothing is uploaded. See what's inside before you share.">
+<title>Photo Metadata Inspector &amp; Cleaner — Wipe.icu</title>
+<link rel="canonical" href="https://wipe.icu/metadata.html">
+<meta property="og:title" content="Wipe.icu — Photo Metadata Inspector & Cleaner">
+<meta property="og:description" content="See GPS, camera and timestamp data hiding in your photos, strip it locally, verify the clean copy. No uploads.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main id="main" class="container">
+  <section class="hero" style="padding-bottom:0">
+    <p class="eyebrow">Digital cleanup · Local-only</p>
+    <h1>See what's hiding<br>in your <span class="accent">photos.</span></h1>
+    <p class="lead">Drop in a JPEG, PNG or WebP. We read the file <strong>in this tab</strong> — nothing uploads, ever — and show you the embedded GPS location, camera, serial numbers and timestamps. Then download a cleaned copy that keeps your pixels byte-for-byte (no re-compression), and we'll re-scan it to prove what's left.</p>
+  </section>
+
+  <section class="tool" aria-labelledby="dropTitle">
+    <h2 id="dropTitle" class="sr-only">Choose photos</h2>
+    <div class="drop" id="dropZone">
+      <p><strong>Drag &amp; drop photos here</strong></p>
+      <p>JPEG · PNG · WebP — up to 20 files, 30 MB each. Large batches welcome; each file is processed one at a time on your device.</p>
+      <p><label class="btn small" for="fileInput">Choose photos</label></p>
+      <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple class="sr-only">
+    </div>
+    <p class="banner err" id="dropError" hidden role="alert"></p>
+    <div class="row" style="margin-top:14px">
+      <label><input type="checkbox" id="keepIcc" checked style="width:20px;height:20px;accent-color:var(--teal);vertical-align:-4px"> Keep colour profile (ICC) <span class="hint">— recommended; removing it can shift colours</span></label>
+    </div>
+    <div id="fileList" aria-live="polite"></div>
+    <div class="row no-print" id="batchRow" hidden>
+      <button type="button" class="btn" id="downloadAllBtn">Download all cleaned (ZIP)</button>
+      <button type="button" class="btn ghost" id="clearBtn">Clear all</button>
+    </div>
+    <p class="small muted" id="batchNote"></p>
+  </section>
+
+  <section>
+    <h2>Honest limits — read before you share</h2>
+    <div class="grid">
+      <article class="card"><h3>Pixels stay pixels</h3><p>Segment stripping never re-encodes the image, so quality is identical. The one exception: if a photo relies on an EXIF orientation tag (some phone shots), stripping it can leave the photo sideways. We'll warn you and offer a re-encode fix — your choice, never silent.</p></article>
+      <article class="card"><h3>What's <em>in</em> the picture still counts</h3><p>Cleaning metadata can't hide street signs, house numbers, faces, licence plates or documents visible in the frame. Check the scene, not just the file.</p></article>
+      <article class="card"><h3>Formats we don't touch</h3><p>HEIC/HEIF, TIFF, RAW and video need a dedicated tool (ExifTool is the thorough free option). Browsers also hand us a JPEG copy of iPhone photos in many cases — if a file arrives as HEIC it will be rejected here with an explanation, not uploaded anywhere.</p></article>
+    </div>
+    <p class="muted">Want the full picture? <a href="/guides.html#photos">Photo-sharing privacy guide</a> · <a href="/checkup.html">take the checkup</a></p>
+  </section>
+</main>
+<script type="module" src="/metadata-ui.js"></script>
+</body>
+</html>

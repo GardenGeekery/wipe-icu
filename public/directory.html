@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1120">
+<meta name="description" content="Account deletion directory and data-broker opt-out directory with a local removal-letter generator. Official links only, difficulty ratings, done-tracking on your device.">
+<title>Account Deletion &amp; Data Broker Directories — Wipe.icu</title>
+<link rel="canonical" href="https://wipe.icu/directory.html">
+<meta property="og:title" content="Wipe.icu — Deletion & Broker Directories">
+<meta property="og:description" content="Delete old accounts and opt out of people-search brokers — official links, honest difficulty ratings, letters generated locally.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main id="main" class="container">
+  <section class="hero" style="padding-bottom:0">
+    <p class="eyebrow">Privacy &amp; security · Cleanup</p>
+    <h1>Delete accounts.<br><span class="accent">Opt out of brokers.</span></h1>
+    <p class="lead">Two directories, one rule: links go to the <strong>service's own official pages</strong>. Difficulty is rated honestly, “done” ticks save only on this device, and the broker letter is written in your browser — your name and address are never sent to us.</p>
+    <p class="banner warn" role="note">⚠ Links were human-verified <strong>Dec 2026</strong>, but services move pages. If a link lands somewhere unexpected, don't sign in — search the service's official site for “delete account” instead.</p>
+  </section>
+
+  <div class="chips" role="tablist" aria-label="Directory">
+    <button type="button" class="chip" id="tabAccounts" aria-pressed="true">Account deletion</button>
+    <button type="button" class="chip" id="tabBrokers" aria-pressed="false">Data brokers &amp; letters</button>
+  </div>
+
+  <section id="accountsPanel" aria-labelledby="tabAccounts">
+    <div class="searchbar">
+      <input type="search" id="acctSearch" placeholder="Search a service… (e.g. spotify, amazon)" aria-label="Search services">
+      <select id="acctCat" aria-label="Category" style="flex:0 1 220px"></select>
+      <select id="acctDiff" aria-label="Difficulty" style="flex:0 1 180px">
+        <option value="">Any difficulty</option><option value="easy">Easy only</option><option value="medium">Medium</option><option value="hard">Hard</option><option value="todo">Not done yet</option>
+      </select>
+    </div>
+    <p class="muted small" id="acctCount" aria-live="polite"></p>
+    <div id="acctList"></div>
+    <p class="muted small">Methodology inspired by the community <a href="https://justdeleteme.xyz" rel="noopener">JustDeleteMe</a> directory (MIT) — ours is a smaller, human-verified subset with download-data links and progress tracking. Spot a dead link? It's Dec-2026-verified; use the service's official help search as fallback.</p>
+  </section>
+
+  <section id="brokersPanel" hidden aria-labelledby="tabBrokers">
+    <h2 style="margin-top:8px">People-search &amp; marketing brokers</h2>
+    <p class="lead">These sites assemble your name, addresses, relatives and phone numbers from public records and sell access. Opting out is free but repetitive — work the list top-down, then re-check in a month (listings regenerate).</p>
+    <div class="tool">
+      <h3>Removal letter generator (runs locally)</h3>
+      <p class="muted">Fill in your details <em>here</em> — the letter is composed in this tab. Send it yourself (email/mail/form) to brokers that don't offer a web opt-out, especially US/EU residents exercising GDPR/CCPA rights. We never see or store these fields.</p>
+      <div class="row">
+        <label>Your name (as listed) <input type="text" id="letterName" autocomplete="name" placeholder="Jane A. Smith"></label>
+        <label>City / region only (no street address needed) <input type="text" id="letterCity" autocomplete="address-level2" placeholder="e.g. Austin, TX"></label>
+      </div>
+      <div class="row">
+        <label>Contact email <input type="email" id="letterEmail" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Jurisdiction
+          <select id="letterRegion">
+            <option value="us">United States (other states)</option>
+            <option value="ca">California (CCPA/CPRA)</option>
+            <option value="eu">EU / UK / EEA (GDPR)</option>
+          </select>
+        </label>
+      </div>
+      <label>Broker
+        <select id="letterBroker"></select>
+      </label>
+      <pre class="report" id="letterOut" tabindex="0" aria-live="polite"></pre>
+      <div class="row no-print">
+        <button type="button" class="btn small" id="copyLetterBtn">Copy letter</button>
+        <a class="btn ghost small" id="mailtoBtn" href="#" hidden>Open in email app</a>
+      </div>
+      <p class="small muted" id="letterNote" aria-live="polite"></p>
+    </div>
+    <div class="searchbar">
+      <input type="search" id="brokerSearch" placeholder="Search brokers…" aria-label="Search brokers">
+    </div>
+    <p class="muted small" id="brokerCount" aria-live="polite"></p>
+    <div id="brokerList"></div>
+    <p class="muted small">Subscription services (DeleteMe, Incogni, Optery — $100+/yr) automate this with your identity on their servers. DIY is free and keeps your ID at home; the trade-off is your time. Neither is wrong — pick knowingly.</p>
+  </section>
+</main>
+<script type="module" src="/directory-ui.js"></script>
+</body>
+</html>

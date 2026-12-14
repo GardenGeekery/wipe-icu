@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1120">
+<meta name="description" content="A 5-minute digital health checkup: accounts, passwords, devices and sharing. Honest counts, prioritised fix list, printable report — generated locally, nothing is sent anywhere.">
+<title>Digital Health Checkup — Wipe.icu</title>
+<link rel="canonical" href="https://wipe.icu/checkup.html">
+<meta property="og:title" content="Wipe.icu — Digital Health Checkup">
+<meta property="og:description" content="Answer honestly, get a prioritised fix list. Local-only, printable.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main id="main" class="container">
+  <section class="hero" style="padding-bottom:0">
+    <p class="eyebrow">Full examination</p>
+    <h1>Digital health<br><span class="accent">checkup.</span></h1>
+    <p class="lead">Sixteen questions across email/accounts, sign-in security, devices and sharing. Answer honestly — <strong>“partially” counts</strong>, and the fix list is ordered so the most important thing is first. Your answers never leave this device; the report is yours to print or copy.</p>
+  </section>
+
+  <form id="checkupForm" class="no-print" novalidate>
+    <div id="questions"></div>
+    <div class="row" style="margin-top:18px">
+      <button type="button" class="btn" id="reportBtn">Get my report</button>
+      <button type="button" class="btn ghost" id="resetBtn">Reset answers</button>
+    </div>
+    <p class="banner err" id="formError" hidden role="alert"></p>
+  </form>
+
+  <section id="reportBox" hidden aria-live="polite">
+    <h2>Your checkup report</h2>
+    <div class="banner ok" id="verdictBox" role="status"></div>
+    <div id="areaTable"></div>
+    <h3>Fix list, in priority order</h3>
+    <ol id="fixList"></ol>
+    <pre class="report" id="reportText" tabindex="0"></pre>
+    <div class="row no-print">
+      <button type="button" class="btn small" id="copyReportBtn">Copy report</button>
+      <button type="button" class="btn ghost small" id="printReportBtn">Print report</button>
+    </div>
+    <p class="small muted" id="copyNote" aria-live="polite"></p>
+    <p class="muted">Sharing findings with someone? <a href="https://wipe.gripe" rel="noopener">Seal the report with WipeGripe</a> so it wipes itself after reading.</p>
+  </section>
+</main>
+<script type="module" src="/checkup-ui.js"></script>
+</body>
+</html>

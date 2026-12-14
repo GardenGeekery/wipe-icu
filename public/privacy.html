@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1120">
+<meta name="robots" content="noindex">
+<title>Privacy &amp; Method — Wipe.icu</title>
+<meta name="description" content="How Wipe.icu processes data: local-first tools, one labelled server call for site vitals, no accounts, no tracking in v1.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main id="main" class="container">
+  <section class="hero" style="padding-bottom:0">
+    <p class="eyebrow">Trust</p>
+    <h1>Privacy &amp;<br><span class="accent">method.</span></h1>
+  </section>
+  <section>
+    <h2>What runs where</h2>
+    <table>
+      <thead><tr><th>Tool</th><th>Where your data is processed</th><th>What leaves the device</th></tr></thead>
+      <tbody>
+        <tr><td>Photo metadata inspector/cleaner</td><td>This browser tab (byte-level parsing)</td><td>Nothing. Files are never uploaded.</td></tr>
+        <tr><td>Triage &amp; checkup</td><td>This browser tab</td><td>Nothing. Answers save to localStorage only.</td></tr>
+        <tr><td>Directories &amp; letter generator</td><td>This browser tab</td><td>Nothing until <em>you</em> open a broker/opt-out link or your own email app.</td></tr>
+        <tr><td>Text scrubber / filename tidy</td><td>This browser tab</td><td>Nothing.</td></tr>
+        <tr><td>Browser privacy check</td><td>This browser tab</td><td>Nothing.</td></tr>
+        <tr><td>Website vitals &amp; DNS</td><td>Our Cloudflare Worker, once per check</td><td>The public URL/domain you typed. No account, no storage of results; standard edge request logs may transiently include it.</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>What we don't do</h2>
+    <ul>
+      <li>No accounts, passwords, or identity documents — ever. Don't send them.</li>
+      <li>No analytics/trackers in v1. If privacy-conscious, aggregate measurement is ever added, this page will say so first.</li>
+      <li>No selling data, no dark-pattern consent walls, no fabricated statistics or testimonials.</li>
+      <li>No claims of “fixed” without verification: metadata output is re-scanned; site results are labelled triage.</li>
+    </ul>
+    <h2>Method &amp; limits</h2>
+    <p class="muted">Directory links point only at official service/broker pages and carry a human-verified date (Dec 2026 at launch). Metadata stripping is segment/chunk removal for JPEG/PNG/WebP — lossless, with an explicit orientation caveat. Site vitals reuse the SSRF-hardened fetching approach developed for SiteSerf. Triage advice is deterministic decision logic reviewed against provider guidance, not medical-style diagnosis and not a substitute for professional IR/legal help in serious incidents.</p>
+    <h2>Contact</h2>
+    <p class="muted">Questions about this page: use <a href="https://wipe.gripe" rel="noopener">WipeGripe</a> to seal a note (it wipes itself), or reach the operator via the portfolio sites linked in the footer. <em>Owner: replace this paragraph with a monitored contact address before public launch marketing.</em></p>
+  </section>
+</main>
+<script type="module" src="/guides-ui.js"></script>
+</body>
+</html>

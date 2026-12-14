@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1120">
+<meta name="description" content="60-second vital signs for any website or domain: HTTPS, security headers, redirects, and DNS/mail records (MX, SPF hints, DMARC, CAA). Triage here, deep-scan at SiteSerf, repair at WebMendr.">
+<title>Website &amp; Domain Vitals — Wipe.icu</title>
+<link rel="canonical" href="https://wipe.icu/site-check.html">
+<meta property="og:title" content="Wipe.icu — Website & Domain Vitals">
+<meta property="og:description" content="HTTPS, security headers, DNS and mail-record vital signs in seconds.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main id="main" class="container">
+  <section class="hero" style="padding-bottom:0">
+    <p class="eyebrow">Digital first aid · Website triage</p>
+    <h1>Website<br><span class="accent">vital signs.</span></h1>
+    <p class="lead">Enter any public website or domain. Our server fetches it once (SSRF-guarded, no login, nothing stored) and reports HTTPS, security headers, redirects — plus full DNS records. This is <strong>triage</strong>: for a crawl-level audit use <a href="https://siteserf.com" rel="noopener">SiteSerf</a>; to get fixes done, <a href="https://webmendr.com" rel="noopener">WebMendr</a> quotes the repair first.</p>
+  </section>
+
+  <section class="tool">
+    <form id="siteForm" novalidate>
+      <label for="siteUrl">Website address <span class="hint">(e.g. example.com or https://example.com/page)</span></label>
+      <div class="row">
+        <input type="url" id="siteUrl" placeholder="https://example.com" autocomplete="url" inputmode="url" required>
+        <button type="submit" class="btn" id="siteBtn">Run vitals</button>
+      </div>
+    </form>
+    <p class="banner err" id="siteError" hidden role="alert"></p>
+    <div id="siteResult" aria-live="polite"></div>
+  </section>
+
+  <section class="tool">
+    <h2 style="margin-top:0">DNS records for a domain</h2>
+    <p class="muted">A/AAAA (where it points), MX (mail servers), NS, TXT (SPF), CAA (who may issue certificates). Missing SPF/DMARC is the classic silent email failure.</p>
+    <form id="dnsForm" novalidate>
+      <label for="dnsDomain">Domain <span class="hint">(e.g. example.com)</span></label>
+      <div class="row">
+        <input type="text" id="dnsDomain" placeholder="example.com" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        <button type="submit" class="btn ghost" id="dnsBtn">Look up DNS</button>
+      </div>
+    </form>
+    <p class="banner err" id="dnsError" hidden role="alert"></p>
+    <div id="dnsResult" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>Reading the results</h2>
+    <div class="grid">
+      <article class="card"><h3><span class="badge pass">Pass</span> header present &amp; sane</h3><p>Nothing to do for that check.</p></article>
+      <article class="card"><h3><span class="badge warn">Warn</span> worth fixing</h3><p>Missing hardening (HSTS, referrer policy…) — usually one header each, set at the CDN/host.</p></article>
+      <article class="card"><h3><span class="badge fail">Fail</span> fix first</h3><p>Plain-HTTP serving or password forms over GET. Fix before anything cosmetic.</p></article>
+    </div>
+    <p class="muted">Vitals can't see behind logins, judge content quality, or measure real-user speed — that's the deep-scan job. <a href="https://siteserf.com" rel="noopener">Get a SiteSerf assessment →</a></p>
+  </section>
+</main>
+<script type="module" src="/sitecheck-ui.js"></script>
+</body>
+</html>
