@@ -139,9 +139,8 @@ export function parseTiff(bytes, base = 0) {
   return out;
 }
 
-function riskFor(fieldName, gps) {
+function riskFor(fieldName) {
   const n = fieldName.toLowerCase();
-  if (gps) return "high";
   if (/serial/.test(n)) return "high";
   if (/date|time/.test(n)) return "medium";
   if (/make|model|software|lens/.test(n)) return "medium";
@@ -150,7 +149,7 @@ function riskFor(fieldName, gps) {
 }
 
 function buildReport(kind, fields, gps, extraFlags, orientation) {
-  const findings = fields.map((f) => ({ ...f, risk: riskFor(f.name, gps) }));
+  const findings = fields.map((f) => ({ ...f, risk: riskFor(f.name) }));
   if (gps) findings.unshift({ tag: "GPS", name: "GPS location", value: `${gps.latitude}, ${gps.longitude}`, risk: "high", gps });
   const flags = [];
   if (gps) flags.push({ kind: "gps", label: "Exact GPS location embedded — anyone receiving this file can map where it was taken.", severity: "high" });

@@ -64,7 +64,7 @@ $("#dnsForm").addEventListener("submit", async (e) => {
     const sections = types.map((t) => {
       const recs = data.records[t];
       if (!recs) return `<tr><td><strong>${t}</strong></td><td class="muted">— none —</td></tr>`;
-      return `<tr><td><strong>${t}</strong></td><td>${recs.map((r) => `${esc(r.value)} <span class="muted">(TTL ${r.ttl}s)</span>`).join("<br>")}</td></tr>`;
+      return `<tr><td><strong>${t}</strong></td><td>${recs.map((r) => `${esc(r.value)}${r.ttl != null ? ` <span class="muted">(TTL ${r.ttl}s)</span>` : ""}`).join("<br>")}</td></tr>`;
     }).join("");
     const notes = (data.notes || []).map((n) => `<p class="banner warn">${esc(n)}</p>`).join("");
     out.innerHTML = `<h3>${esc(data.domain)}</h3>${notes}<table><thead><tr><th>Type</th><th>Records</th></tr></thead><tbody>${sections}</tbody></table>

@@ -46,7 +46,7 @@ async function doh(name, type) {
   const res = await fetch(url, { headers: { accept: "application/dns-json" } });
   if (!res.ok) throw new Error(`doh_${res.status}`);
   const data = await res.json();
-  return (data.Answer || []).map((a) => ({ type: a.type, ttl: a.ttl, value: String(a.data).slice(0, 500) }));
+  return (data.Answer || []).map((a) => ({ type: a.type, ttl: a.TTL ?? a.ttl ?? null, value: String(a.data).slice(0, 500) }));
 }
 
 const TYPE_NAMES = { 1: "A", 28: "AAAA", 5: "CNAME", 15: "MX", 2: "NS", 16: "TXT", 33: "SRV", 257: "CAA" };
