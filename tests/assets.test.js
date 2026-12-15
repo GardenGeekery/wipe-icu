@@ -51,6 +51,18 @@ test("sitemap urls all resolve to files", () => {
   }
 });
 
+test("home page statically links every tool page (no-JS/crawler discoverability)", () => {
+  // shared.js renderChrome injects the nav at runtime, which no-JS crawlers
+  // never execute — so the home page must carry the same nav as static HTML.
+  const html = read("index.html");
+  const nav = html.match(/<nav class="mainnav" aria-label="Main navigation">([\s\S]*?)<\/nav>/);
+  assert.ok(nav, "index.html needs a static nav.mainnav landmark");
+  const hrefs = [...nav[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  for (const page of ["/", "/metadata.html", "/checkup.html", "/directory.html", "/site-check.html", "/browser-check.html", "/tools.html", "/guides.html"]) {
+    assert.ok(hrefs.includes(page), `home static nav missing ${page} (got: ${hrefs.join(", ")})`);
+  }
+});
+
 test("all public JS modules parse (node --check)", async () => {
   const { execFileSync } = await import("node:child_process");
   const files = readdirSync(PUB).filter((f) => f.endsWith(".js"));
