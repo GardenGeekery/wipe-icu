@@ -3,7 +3,7 @@
 **WIPE = Web, Information, Privacy & Erasure · ICU = Intensive Care Unit**
 Tagline: *Your digital life needs a checkup.*
 
-Status: v1 built locally, **not deployed** (production DNS/deploy requires explicit owner approval).
+Status: v1 built and **deployed** — Worker `wipe-icu` on the `wipe.icu` + `www.wipe.icu` custom domains in `wrangler.jsonc` (deployed since S37; status verified 2026-12-15).
 
 ## 1. What exists today (verified 2026-12-14)
 

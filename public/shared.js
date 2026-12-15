@@ -35,9 +35,21 @@ const NAV = [
 ];
 
 export function renderChrome(current) {
-  const header = document.createElement("header");
-  header.className = "site-header";
-  header.innerHTML = `
+  const existing = document.querySelector("header.site-header");
+  if (existing) {
+    // Static header already in the HTML (home page, for no-JS crawlers): keep
+    // it instead of injecting a duplicate, and only sync aria-current by href.
+    const match = NAV.find(([, , key]) => key === current);
+    if (match) {
+      existing.querySelectorAll("nav.mainnav a").forEach((a) => {
+        if (a.getAttribute("href") === match[1]) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+    }
+  } else {
+    const header = document.createElement("header");
+    header.className = "site-header";
+    header.innerHTML = `
     <div class="nav">
       <a class="skip" href="#main">Skip to main content</a>
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✚</span>Wipe<span class="icu">.icu</span></a>
@@ -45,7 +57,8 @@ export function renderChrome(current) {
         ${NAV.map(([label, href, key]) => `<a href="${href}"${key === current ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
       </nav>
     </div>`;
-  document.body.prepend(header);
+    document.body.prepend(header);
+  }
 
   const footer = document.createElement("footer");
   footer.innerHTML = `
